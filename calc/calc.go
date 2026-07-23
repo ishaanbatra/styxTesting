@@ -17,3 +17,10 @@ func Clamp(v, lo, hi int) int {
 	}
 	return v
 }
+
+// Square returns the square of v using Go's int arithmetic.
+// If the mathematical result is not representable as an int, it wraps according
+// to Go's signed integer overflow semantics.
+func Square(v int) int {
+	return v * v
+}
