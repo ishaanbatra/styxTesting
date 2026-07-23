@@ -1,0 +1,69 @@
+{
+  "run_id": "20260723-204431-add-a-square-v-int-int-function-to-the-c",
+  "version": 1,
+  "goal": "Add a Square(v int) int function to the calc package returning v*v, with a table-driven test in the existing style",
+  "started_at": "2026-07-23T20:44:31.140641Z",
+  "updated_at": "2026-07-23T21:21:57.638511Z",
+  "status": "running",
+  "current_stage": 6,
+  "branch": "styx/20260723-204431-add-a-square-v-int-int-function-to-the-c",
+  "stages": [
+    {
+      "id": 1,
+      "name": "research",
+      "status": "completed",
+      "started_at": "2026-07-23T20:44:31.157273Z",
+      "ended_at": "2026-07-23T20:55:06.048457Z",
+      "artifact": "styx/research/20260723-204431-add-a-square-v-int-int-function-to-the-calc-packag-brief.md"
+    },
+    {
+      "id": 2,
+      "name": "intel",
+      "status": "completed",
+      "started_at": "2026-07-23T20:55:06.048887Z",
+      "ended_at": "2026-07-23T20:56:33.600772Z"
+    },
+    {
+      "id": 3,
+      "name": "plan",
+      "status": "completed",
+      "started_at": "2026-07-23T20:56:33.601026Z",
+      "ended_at": "2026-07-23T20:57:37.736797Z",
+      "artifact": "styx/plans/20260723-205737-add-a-square-v-int-int-function-to-the-calc-packag-plan.md"
+    },
+    {
+      "id": 4,
+      "name": "execute",
+      "status": "completed",
+      "started_at": "2026-07-23T20:57:37.737196Z",
+      "ended_at": "2026-07-23T20:58:24.147853Z"
+    },
+    {
+      "id": 5,
+      "name": "test",
+      "status": "completed",
+      "started_at": "2026-07-23T20:58:24.148306Z",
+      "ended_at": "2026-07-23T20:58:24.459567Z",
+      "attempts": 1
+    },
+    {
+      "id": 6,
+      "name": "review",
+      "status": "pending",
+      "started_at": "2026-07-23T21:05:37.760586Z",
+      "ended_at": "2026-07-23T21:14:00.972876Z",
+      "attempts": 3
+    },
+    {
+      "id": 7,
+      "name": "ship",
+      "status": "pending",
+      "started_at": "0001-01-01T00:00:00Z",
+      "ended_at": "0001-01-01T00:00:00Z"
+    }
+  ],
+  "failures": [
+    "review fix-loop exhausted after 3 attempts",
+    "review fix-loop exhausted after 3 attempts"
+  ]
+}

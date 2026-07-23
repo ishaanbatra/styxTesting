@@ -1,6 +1,7 @@
 package calc
 
 import (
+	"math"
 	"strconv"
 	"testing"
 )
@@ -44,11 +45,9 @@ func TestClamp(t *testing.T) {
 }
 
 func TestSquare(t *testing.T) {
-	maxInt := int(^uint(0) >> 1)
-	minInt := -maxInt - 1
-	maxSquareRoot := 46340
+	maxSquareRoot := 46340 // floor(sqrt(math.MaxInt32))
 	if strconv.IntSize == 64 {
-		maxSquareRoot64 := int64(3037000499)
+		maxSquareRoot64 := int64(3037000499) // floor(sqrt(math.MaxInt64))
 		maxSquareRoot = int(maxSquareRoot64)
 	}
 	firstOverflowingRoot := maxSquareRoot + 1
@@ -68,8 +67,13 @@ func TestSquare(t *testing.T) {
 			firstOverflowingRoot,
 			int(uint(firstOverflowingRoot) * uint(firstOverflowingRoot)),
 		},
-		{"max int wraps", maxInt, 1},
-		{"min int wraps", minInt, 0},
+		{
+			"first overflowing negative",
+			-firstOverflowingRoot,
+			int(uint(firstOverflowingRoot) * uint(firstOverflowingRoot)),
+		},
+		{"max int wraps", math.MaxInt, 1}, // (2^(n-1) - 1)^2 mod 2^n = 1.
+		{"min int wraps", math.MinInt, 0}, // (-2^(n-1))^2 mod 2^n = 0.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
