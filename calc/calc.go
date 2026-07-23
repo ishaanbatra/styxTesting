@@ -17,3 +17,8 @@ func Clamp(v, lo, hi int) int {
 	}
 	return v
 }
+
+// Square returns the square of v.
+func Square(v int) int {
+	return v * v
+}

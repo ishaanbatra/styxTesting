@@ -39,3 +39,22 @@ func TestClamp(t *testing.T) {
 		})
 	}
 }
+
+func TestSquare(t *testing.T) {
+	tests := []struct {
+		name string
+		v    int
+		want int
+	}{
+		{"positive", 3, 9},
+		{"negative", -4, 16},
+		{"zero", 0, 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Square(tt.v); got != tt.want {
+				t.Errorf("Square(%d) = %d, want %d", tt.v, got, tt.want)
+			}
+		})
+	}
+}
