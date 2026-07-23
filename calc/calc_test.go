@@ -1,6 +1,9 @@
 package calc
 
-import "testing"
+import (
+	"strconv"
+	"testing"
+)
 
 func TestAdd(t *testing.T) {
 	tests := []struct {
@@ -41,6 +44,15 @@ func TestClamp(t *testing.T) {
 }
 
 func TestSquare(t *testing.T) {
+	maxInt := int(^uint(0) >> 1)
+	minInt := -maxInt - 1
+	maxSquareRoot := 46340
+	if strconv.IntSize == 64 {
+		maxSquareRoot64 := int64(3037000499)
+		maxSquareRoot = int(maxSquareRoot64)
+	}
+	firstOverflowingRoot := maxSquareRoot + 1
+
 	tests := []struct {
 		name string
 		v    int
@@ -49,6 +61,15 @@ func TestSquare(t *testing.T) {
 		{"positive", 3, 9},
 		{"negative", -4, 16},
 		{"zero", 0, 0},
+		{"largest safe positive", maxSquareRoot, maxSquareRoot * maxSquareRoot},
+		{"largest safe negative", -maxSquareRoot, maxSquareRoot * maxSquareRoot},
+		{
+			"first overflowing positive",
+			firstOverflowingRoot,
+			int(uint(firstOverflowingRoot) * uint(firstOverflowingRoot)),
+		},
+		{"max int wraps", maxInt, 1},
+		{"min int wraps", minInt, 0},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
