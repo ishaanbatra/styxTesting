@@ -45,10 +45,13 @@ func TestClamp(t *testing.T) {
 }
 
 func TestSquare(t *testing.T) {
-	maxSquareRoot := 46340 // floor(sqrt(math.MaxInt32))
+	maxSquareRoot := 46340           // floor(sqrt(math.MaxInt32))
+	firstOverflowWant := -2147479015 // 46341^2 reduced modulo 2^32.
 	if strconv.IntSize == 64 {
-		maxSquareRoot64 := int64(3037000499) // floor(sqrt(math.MaxInt64))
+		maxSquareRoot64 := int64(3037000499)               // floor(sqrt(math.MaxInt64))
+		firstOverflowWant64 := int64(-9223372036709301616) // 3037000500^2 reduced modulo 2^64.
 		maxSquareRoot = int(maxSquareRoot64)
+		firstOverflowWant = int(firstOverflowWant64)
 	}
 	firstOverflowingRoot := maxSquareRoot + 1
 
@@ -65,12 +68,12 @@ func TestSquare(t *testing.T) {
 		{
 			"first overflowing positive",
 			firstOverflowingRoot,
-			int(uint(firstOverflowingRoot) * uint(firstOverflowingRoot)),
+			firstOverflowWant,
 		},
 		{
 			"first overflowing negative",
 			-firstOverflowingRoot,
-			int(uint(firstOverflowingRoot) * uint(firstOverflowingRoot)),
+			firstOverflowWant,
 		},
 		{"max int wraps", math.MaxInt, 1}, // (2^(n-1) - 1)^2 mod 2^n = 1.
 		{"min int wraps", math.MinInt, 0}, // (-2^(n-1))^2 mod 2^n = 0.
