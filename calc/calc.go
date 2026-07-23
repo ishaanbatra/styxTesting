@@ -22,3 +22,8 @@ func Clamp(v, lo, hi int) int {
 func Mul(a, b int) int {
 	return a * b
 }
+
+// Neg returns the negation of v.
+func Neg(v int) int {
+	return -v
+}
