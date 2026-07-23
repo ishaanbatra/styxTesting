@@ -39,3 +39,10 @@ func TestClamp(t *testing.T) {
 		})
 	}
 }
+
+// Deliberately failing test for styx e2e truth-rendering verification.
+func TestDeliberateFailure(t *testing.T) {
+	if Add(2, 2) != 5 {
+		t.Errorf("deliberate failure: Add(2,2) = %d, want 5 (this test is intentionally wrong)", Add(2, 2))
+	}
+}
