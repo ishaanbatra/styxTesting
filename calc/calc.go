@@ -17,3 +17,8 @@ func Clamp(v, lo, hi int) int {
 	}
 	return v
 }
+
+// Mul returns the product of a and b.
+func Mul(a, b int) int {
+	return a * b
+}
